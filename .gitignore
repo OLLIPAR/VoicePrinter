@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Env
+.env
+
+# Models / audio / data
+models/
+data/
+*.wav
+*.flac
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Wheels и локальные сборки PyTorch/NeMo (не коммитим)
+server/wheels/
+wheels/
+
+# Локальные артефакты NeMo и логи
+server/nemo_output/
+*.log
+nemo_run*.log
+
+# Бэкапы (Правило №3)
+*.bak
+*.bak_*

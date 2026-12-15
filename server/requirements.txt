@@ -1,0 +1,15 @@
+numpy
+soundfile
+faster-whisper
+nemo_toolkit[asr]
+fastapi
+uvicorn[standard]
+websockets
+typing_extensions
+sympy
+jinja2
+filelock
+fsspec
+networkx
+mpmath
+setuptools
