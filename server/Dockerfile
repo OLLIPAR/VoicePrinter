@@ -1,24 +1,28 @@
-FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+FROM python:3.10-slim
 
-RUN apt-get update && apt-get install -y \
-    python3.10 \
-    python3-pip \
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TORCH_COMPILE_DISABLE=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     libsndfile1 \
+    git \
+    build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Копируем локальные файлы и зависимости
-COPY wheels /app/wheels
+# 1) CPU-only PyTorch first (no CUDA wheels, ~200 MB instead of ~6 GB)
+RUN pip install --no-cache-dir torch torchaudio \
+    --index-url https://download.pytorch.org/whl/cpu
+
+# 2) Python deps (NeMo + Whisper + Pyannote + FastAPI)
 COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Ставим PyTorch и библиотеки NVIDIA из локальной папки (без интернета)
-RUN pip3 install /app/wheels/*.whl
-
-# Ставим остальные библиотеки (faster-whisper, NeMo и т.д.)
-RUN pip3 install --no-cache-dir -r requirements.txt
-
+# 3) Project code
 COPY . .
 
-CMD ["python3", "main.py"]
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
