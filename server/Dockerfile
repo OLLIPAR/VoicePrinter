@@ -15,7 +15,8 @@ WORKDIR /app
 
 # 1) CPU-only PyTorch first (no CUDA wheels, ~200 MB instead of ~6 GB)
 RUN pip install --no-cache-dir torch torchaudio \
-    --index-url https://download.pytorch.org/whl/cpu
+    --index-url https://download.pytorch.org/whl/cpu \
+    --extra-index-url https://pypi.org/simple
 
 # 2) Python deps (NeMo + Whisper + Pyannote + FastAPI)
 COPY requirements.txt .
